@@ -46,13 +46,37 @@ def remove_task():
     except ValueError:
         print("Please enter a valid number.")
 
+def show_statistics():
+    try:
+        with open("tasks.txt", "r") as file:
+            tasks = file.readlines()
+
+        tasks = [t.strip() for t in tasks if t.strip()]
+
+        total_tasks = len(tasks)
+        completed = sum(1 for t in tasks if "[DONE]" in t)
+        pending = total_tasks - completed
+
+        print("\n===== TASK STATISTICS =====")
+        print(f"Total Tasks  : {total_tasks}")
+        print(f"Completed    : {completed}")
+        print(f"Pending      : {pending}")
+        if total_tasks > 0:
+            percent = (completed / total_tasks) * 100
+            print(f"Progress     : {percent:.1f}%")
+        print("============================")
+
+    except FileNotFoundError:
+        print("\nNo task file found. Add some tasks first!")
+
 
 while True:
     print("\n===== TO-DO LIST MENU =====")
     print("1. View Tasks")
     print("2. Add Task")
     print("3. Remove Task")
-    print("4. Exit")
+    print("4. Show Statistics")
+    print("5. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -66,8 +90,11 @@ while True:
         remove_task()
 
     elif choice == "4":
-        print("Goodbye!")
-        break
+        show_statistics()
+
+    elif choice == "5":
+     break
+       
 
     else:
         print("Invalid choice. Try again.")
