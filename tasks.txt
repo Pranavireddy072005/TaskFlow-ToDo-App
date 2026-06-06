@@ -1,0 +1,3 @@
+complete Nsoc task
+[x] learn python
+jvaa

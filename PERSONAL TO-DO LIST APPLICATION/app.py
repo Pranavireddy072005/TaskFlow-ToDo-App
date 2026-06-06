@@ -47,12 +47,37 @@ def remove_task():
         print("Please enter a valid number.")
 
 
+def mark_task_complete():
+    show_tasks()
+
+    try:
+        task_number = int(input("\nEnter task number to mark complete: "))
+
+        with open("tasks.txt", "r") as file:
+            tasks = file.readlines()
+
+        if 1 <= task_number <= len(tasks):
+            tasks[task_number - 1] = "[x] " + tasks[task_number - 1]
+
+            with open("tasks.txt", "w") as file:
+                file.writelines(tasks)
+
+            print("Task marked as complete!")
+
+        else:
+            print("Invalid task number.")
+
+    except ValueError:
+        print("Please enter a valid number.")
+
+
 while True:
     print("\n===== TO-DO LIST MENU =====")
     print("1. View Tasks")
     print("2. Add Task")
-    print("3. Remove Task")
-    print("4. Exit")
+    print("3. Mark Task Complete")
+    print("4. Remove Task")
+    print("5. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -63,9 +88,12 @@ while True:
         add_task()
 
     elif choice == "3":
-        remove_task()
+        mark_task_complete()
 
     elif choice == "4":
+        remove_task()
+
+    elif choice == "5":
         print("Goodbye!")
         break
 
