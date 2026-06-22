@@ -1,6 +1,6 @@
 # TaskFlow - Personal To-Do List Application
 
-TaskFlow is a beginner-friendly command-line To-Do List application built using Python.
+This app allows users to manage daily tasks efficiently using a simple file-based system.
 
 ## Features
 - Add tasks
@@ -14,6 +14,11 @@ TaskFlow is a beginner-friendly command-line To-Do List application built using 
 - GitHub
 
 ## How to Run
+- Clone the repository
+- Run app.py using Python
+- Follow on-screen instructions
 
-```bash
-python app.py
+## Project Structure
+- app.py → Main application logic
+- task.txt → Stores user tasks
+- README.md → Project documentation
